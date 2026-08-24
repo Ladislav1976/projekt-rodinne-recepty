@@ -1,0 +1,122 @@
+.searchMain {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+.openModalButton {
+    display: none;
+}
+
+.searchBox {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-flow: row wrap;
+    height: 100%;
+    width: auto;
+}
+
+.searchInput {
+    display: block;
+    border: 1px solid rgb(236 236 236);
+    background-color: rgb(236 236 236);
+    border-radius: 1rem;
+    width: 13rem;
+    height: 100%;
+    font-size: 1rem;
+    padding-left: 10px;
+    outline: none;
+}
+
+.searchButton {
+    position: absolute;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(236 236 236);
+    border-color: rgb(233 229 229);
+    border-top-right-radius: 1rem;
+    border-bottom-right-radius: 1rem;
+    height: calc(100% - 2px);
+    width: 3rem;
+    margin-right: 1px;
+    padding-left: 0;
+}
+
+.searchList {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    color: rgb(95 93 93);
+    margin: 0 0.5rem;
+    flex-grow: 1;
+    column-gap: 0.2rem;
+    height: 100%;
+    overflow: hidden;
+}
+
+.searchList > div {
+    direction: ltr;
+}
+
+.tag {
+    position: relative;
+    padding: 0.2rem;
+    color: rgb(95 93 93);
+    font-size: 0.8rem;
+    font-weight: 500;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.2rem;
+    text-wrap: nowrap;
+    text-overflow: ellipsis;
+}
+
+@media (width >= 1024px) {
+    .tag,
+    .searchButton {
+        cursor: pointer;
+    }
+}
+
+@media (width <= 768px) {
+    .tag {
+        font-size: 0.6rem;
+    }
+
+    .searchInput {
+        display: none;
+    }
+
+    .searchList {
+        grid-template-columns: repeat(auto-fill, minmax(min(50px, 100%), 1fr));
+    }
+
+    .openModalButton {
+        position: absolute;
+        right: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 1.2rem;
+        z-index: 1;
+        flex-grow: 1;
+        height: calc(100% - 2px);
+        width: 3rem;
+    }
+
+    .searchButton {
+        position: relative;
+        background-color: white;
+        font-size: 1.2rem;
+    }
+}

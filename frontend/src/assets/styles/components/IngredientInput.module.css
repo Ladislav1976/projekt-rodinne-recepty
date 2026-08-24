@@ -1,0 +1,545 @@
+input {
+    font-size: 1rem;
+}
+
+.title {
+    grid-column: 1/4;
+    grid-row: 1;
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    margin: 0;
+
+    & label {
+        text-wrap: nowrap;
+    }
+}
+
+.title p {
+    font-size: 1rem;
+    font-weight: bolder;
+    text-wrap: nowrap;
+    margin: 0;
+}
+
+.ingredientInputContainer .title {
+    grid-column: 1/5;
+    display: grid;
+    grid-template-columns: 4rem 1fr auto;
+    column-gap: 0.2rem;
+}
+
+.ingredientInputContainer .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: circle(50%);
+    border: 0;
+}
+
+.title p:empty {
+    display: none;
+}
+
+.groupId {
+    grid-column: 1/2;
+    grid-row: 1;
+    text-align: center;
+    align-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+    background-color: rgb(228 227 227);
+    border-radius: 50%;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-right: 1rem;
+}
+
+.ingredientGroup {
+    position: relative;
+    grid-column: 2 /5;
+    grid-row: 2/3;
+    align-self: start;
+    background-color: rgb(255 255 255);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    width: 100%;
+    min-width: 25rem;
+    gap: 1rem;
+}
+
+.ingredientContainer {
+    position: relative;
+    grid-column: 2 /5;
+    grid-row: 2/3;
+    align-self: start;
+    background-color: rgb(255 255 255);
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    width: 100%;
+    height: auto;
+    gap: 1rem;
+
+    && .title {
+        justify-content: space-between;
+        justify-self: flex-end;
+
+        && p {
+            padding: 0.5rem 0;
+        }
+    }
+}
+
+.ingredientContainer:has(.title p:empty) {
+    gap: 0;
+}
+
+.ingredientGroup:has(.ingredientGroupContainer > .title:empty) {
+    gap: 0;
+}
+
+.ingredientGroupContainer .title:empty {
+    padding: 0;
+}
+
+.ingredientGroupContainer {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 3rem;
+    justify-content: flex-start;
+    align-items: center;
+    row-gap: 1rem;
+}
+
+.ingredientGroupContainer .title {
+    grid-column: 1/2;
+    grid-row: 1/2;
+    color: var(--greyDark);
+    padding: 0.5rem 0;
+}
+
+.ingredientGroupContainer .groupInput {
+    grid-column: 1/2;
+    grid-row: 2/3;
+}
+
+.ingredientGroupContainer .iconAdd {
+    grid-column: 2/3;
+    grid-row: 2/3;
+}
+
+.ingredientInputContainer {
+    position: relative;
+    display: grid;
+    grid-template-columns: 4rem fit-content(10rem) 1fr 3rem;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 0.2rem;
+
+    && .title {
+        justify-content: flex-start;
+    }
+}
+
+.quantity {
+    grid-column: 1/2;
+    grid-row: 2/3;
+}
+
+.unit {
+    grid-column: 2/3;
+    grid-row: 2/3;
+}
+
+.quantity,
+.unit,
+.groupInput,
+.groupNameEdit {
+    height: 2.5rem;
+    border-radius: 5px;
+    background-color: whitesmoke;
+    font-size: 1rem;
+}
+
+.groupNameEdit {
+    grid-column: 2/3;
+    grid-row: 1;
+    min-width: 0;
+    width: 100%;
+    padding-right: 1rem;
+}
+
+.quantity,
+.unit {
+    text-align: center;
+}
+
+.ingredientInput {
+    grid-column: 3/4;
+    grid-row: 2/3;
+    background-color: whitesmoke;
+    width: 100%;
+    height: 2.5rem;
+    border-radius: 5px;
+}
+
+.ingredientButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #558113;
+    border: 1px solid;
+    border-color: rgb(233 229 229);
+    border-radius: 10px;
+    height: 22px;
+    width: 50px;
+    color: white;
+    font-size: x-small;
+    padding-left: 0;
+    margin-top: 5px;
+}
+
+.ingredientButton:hover {
+    background-color: #81c221;
+}
+
+.quantityIngredient,
+.unitIngredient,
+.ingIngredient {
+    font-size: 0.9rem;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+.ingIngredient {
+    font-weight: bold;
+}
+
+.ingredientsTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+    height: auto;
+}
+
+.tableRow {
+    border-bottom: 1px solid var(--grey);
+    transition: background-color 0.2s ease;
+}
+
+.tdQuantity {
+    text-align: right;
+    padding: 0.5rem 0.2rem 0.5rem 0;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.tdUnit {
+    text-align: left;
+    padding: 0.5rem 1rem 0.5rem 0.2rem;
+    font-size: 0.9rem;
+    color: var(--greyDark);
+    white-space: normal;
+    word-break: keep-all;
+}
+
+.tdIngredient {
+    text-align: left;
+    padding: 0.5rem 1rem;
+    padding-left: 0.2rem;
+    font-size: 0.9rem;
+    font-weight: bold;
+    width: 100%;
+}
+
+.tdActions {
+    padding: 0.5rem 0;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.ingredientsGroupRender {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: auto;
+    width: 100%;
+    row-gap: 2rem;
+}
+
+.ingredientContent {
+    display: contents;
+    position: relative;
+    height: auto;
+    gap: 0.5rem;
+}
+
+.ingUpDown,
+.qtUnit {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    height: 100%;
+    align-items: center;
+    border-bottom: 1px solid var(--grey);
+    padding: 0.5rem 0;
+}
+
+.ingUpDown {
+    justify-content: space-between;
+    padding-left: 1rem;
+}
+
+.qtUnit {
+    justify-content: flex-end;
+}
+
+.upDownBox {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    justify-content: flex-end;
+}
+
+.upDownIcons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.thQuantity {
+    width: 10%;
+}
+
+.thUnit {
+    width: 10%;
+}
+
+.thIngredient {
+    width: 60%;
+}
+
+.thActions {
+    width: 20%;
+}
+
+.restoreIcon {
+    position: relative;
+    justify-content: center;
+    border-color: rgb(233 229 229);
+    font-size: 1.2rem;
+    align-items: center;
+    width: 2.5rem;
+    text-align: center;
+    margin-left: auto;
+    background: none;
+    border: none;
+    outline: none;
+}
+
+.iconAddGroup {
+    grid-row: 2/3;
+}
+
+.addIngButton,
+.iconGroupVisible,
+.iconAddGroup {
+    display: flex;
+    justify-content: center;
+    justify-self: center;
+    align-items: center;
+    background-color: var(--greyDark);
+    color: white;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 0.9rem;
+    border: none;
+}
+
+.deleteButton {
+    color: var(--greyDark);
+    font-size: 1.2rem;
+    background: none;
+    border: none;
+    outline: none;
+}
+
+.arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--greyDark);
+    border-radius: 50%;
+    font-size: 20px;
+    width: 25px;
+    height: 25px;
+    margin: 0 0.3rem;
+    padding: 0.2rem;
+    background: none;
+    border: none;
+    outline: none;
+}
+
+.unitIngredient {
+    white-space: normal;
+    word-break: keep-all;
+    min-width: 0;
+}
+
+@media (width <= 1300px) {
+    .ingredientContainer {
+        grid-column: 1 /4;
+        grid-row: 2/3;
+    }
+
+    .ingredientGroup {
+        grid-column: 1 /4;
+        grid-row: 2/3;
+    }
+}
+
+@media (width <= 900px) {
+    .ingredientContainer {
+        grid-column: 1 /9;
+        grid-row: 2/3;
+        margin: 0;
+        min-width: 0;
+    }
+
+    .ingredientGroup {
+        grid-column: 1 /9;
+        grid-row: 2/3;
+        min-width: 0;
+        margin-bottom: 1rem;
+    }
+
+    .ingredientsGroupRender {
+        row-gap: 1rem;
+    }
+
+    .ingredientGroupContainer {
+        row-gap: 0;
+    }
+
+    .ingredientGroupContainer .groupInput {
+        grid-column: 1/3;
+    }
+
+    .ingredientGroupContainer .iconAddGroup {
+        grid-column: 2/3;
+        grid-row: 1/2;
+    }
+
+    .ingredientContainer p {
+        font-size: 1rem;
+        line-height: 1.4rem;
+        margin-left: 0;
+    }
+
+    .quantityIngredient,
+    .unitIngredient,
+    .ingIngredient {
+        box-sizing: border-box;
+        padding: 0;
+    }
+
+    .quantity {
+        margin-left: 0;
+    }
+
+    .arrow:hover {
+        background-color: transparent;
+        color: var(--greyDark);
+    }
+
+    .ingredientInputContainer {
+        position: relative;
+        display: grid;
+        width: 100%;
+        min-height: 2.5rem;
+    }
+}
+
+@media (width <= 1024px) {
+    .arrow {
+        margin: 0;
+        margin-right: 0.5rem;
+        padding: 0.3rem;
+    }
+}
+
+@media (width >= 1024px) {
+    .arrow:hover {
+        background-color: rgb(187 185 185 / 0.8);
+        color: var(--orange);
+    }
+
+    .addIngButton:hover,
+    .iconGroupVisible:hover,
+    .iconAddGroup:hover {
+        background-color: var(--orange);
+    }
+
+    .deleteButton:hover {
+        color: var(--orange);
+    }
+
+    .ingredientButton,
+    .restoreIcon,
+    .addIngButton,
+    .iconGroupVisible,
+    .deleteButton,
+    .iconAddGroup,
+    .arrow {
+        cursor: pointer;
+    }
+
+    .restoreIcon:hover {
+        color: var(--orange);
+    }
+}
+
+@media (width <= 768px) {
+    .ingredientGroupContainer {
+        grid-template-columns: 1fr 3rem;
+    }
+
+    .ingredientContainer {
+        && .title {
+            && p {
+                padding: 0.2rem 0;
+            }
+        }
+    }
+
+    .ingUpDown {
+        padding-left: 1rem;
+    }
+}
+
+@media (width <= 500px) {
+    .addIngButton {
+        grid-row: 2/5;
+        grid-column: 4/5;
+        margin-right: 2rem;
+        justify-self: center;
+        margin: 0;
+    }
+
+    .ingredientInput {
+        grid-column: 1/4;
+        grid-row: 3/4;
+    }
+}

@@ -1,0 +1,88 @@
+.newTopic {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    background-color: white;
+    height: 100%;
+    min-width: 35rem;
+}
+
+.newTopicForm {
+    position: relative;
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+    align-items: flex-start;
+    background-color: white;
+    height: 100%;
+}
+
+.inputContainer {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    margin: 1rem;
+    width: 90%;
+    height: 100%;
+}
+
+.inputContainer input,
+.inputContainer textarea {
+    width: 100%;
+}
+
+.buttonContainer {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem 1rem;
+    margin-top: 0;
+}
+
+.button {
+    width: 7rem;
+    padding: 0.3rem;
+    border-radius: 0.3rem;
+    border: 1px solid #ccc;
+    background-color: var(--greyDark);
+    color: white;
+    font-size: 1rem;
+    text-align: center;
+    margin: 0.5rem;
+}
+
+.cancelButton {
+    height: 2.5rem;
+    width: 2.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-weight: lighter;
+    font-size: 1.5rem;
+    color: var(--orange);
+    background-color: white;
+    border-radius: 50%;
+}
+
+@media (width >= 1024px) {
+    .button {
+        cursor: pointer;
+        font-size: 0.8rem;
+
+        &:hover {
+            background-color: var(--orange);
+            color: white;
+        }
+    }
+}

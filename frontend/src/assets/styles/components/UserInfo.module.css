@@ -1,0 +1,106 @@
+.image {
+    width: 2rem;
+    height: 2rem;
+    margin-right: 5px;
+    border-radius: 2rem;
+}
+
+.name {
+    color: var(--greyDark);
+    font-size: 0.8rem;
+    margin: 0 5px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.dropBtnUser {
+    position: relative;
+    display: inline-flex;
+    justify-content: flex-end;
+    flex-direction: row;
+    align-items: center;
+    height: 2.5rem;
+    padding: 0 1rem;
+    width: auto;
+    overflow: visible;
+    border: none;
+    outline: none;
+    background: none;
+    border-radius: 0.5rem;
+}
+
+.dropBtnUser img {
+    margin: 0;
+}
+
+@media (width >= 1024px) {
+    .dropBtnUser::before,
+    .dropBtnUser::after {
+        position: absolute;
+        font-size: 0.6rem;
+        text-wrap: nowrap;
+        width: auto;
+        height: 1.5rem;
+        line-height: 1rem;
+        padding: 0.3rem;
+        left: 50%;
+        top: calc(100% + 4px);
+        transform: translateX(-50%);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 200ms ease-in-out;
+        pointer-events: none;
+        z-index: 10;
+    }
+
+    .dropBtnUser::after {
+        content: '';
+        display: inline-block;
+        background-color: white;
+        width: 20px;
+        height: 20px;
+        mask: url('../../../svg/arrow_drop_up_40.svg') no-repeat center;
+        top: calc(100%);
+        z-index: 9;
+    }
+
+    .dropBtnUser::before {
+        content: attr(data-tooltip);
+        color: white;
+        background-color: #000;
+        font-weight: bold;
+        border-radius: 0.3rem;
+    }
+
+    .dropBtnUser:hover::before,
+    .dropBtnUser:hover::after {
+        opacity: 1;
+
+        /* visibility: visible; */
+    }
+}
+
+@media (width <= 768px) {
+    .dropBtnUser .name {
+        display: none;
+    }
+
+    .dropBtnUser {
+        padding: 0 0.5rem;
+    }
+}
+
+@media (width >= 1024px) {
+    .dropBtnUser {
+        &&:hover {
+            transition: all 0.3s ease;
+            background-color: #ddd;
+            color: var(--orange);
+            cursor: pointer;
+        }
+
+        &&:hover * {
+            text-decoration: underline;
+        }
+    }
+}

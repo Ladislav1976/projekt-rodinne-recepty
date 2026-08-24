@@ -1,0 +1,45 @@
+{
+    "settings": {
+        "css-modules": {
+            "basePath": "src/assets/styles"
+        }
+    },
+
+    "extends": [
+        "react-app",
+        "react-app/jest",
+        "plugin:css-modules/recommended",
+        "prettier",
+        "plugin:@tanstack/query/recommended",
+        "plugin:@tanstack/router/recommended"
+    ],
+    "plugins": ["css-modules", "@tanstack/query", "@tanstack/router"],
+    "rules": {
+        // "css-modules/no-unused-class": [2, { "camelCase": true }],
+        // "css-modules/no-undef-class": [2, { "camelCase": true }],
+        "css-modules/no-unused-class": "warn",
+        "css-modules/no-undef-class": "error",
+
+        "@tanstack/query/exhaustive-deps": "error",
+        "@tanstack/query/no-rest-destructuring": "warn",
+        "@tanstack/query/stable-query-client": "error",
+
+        "no-console": ["warn", { "allow": ["warn", "error"] }],
+        "no-warning-comments": [
+            "warn",
+            {
+                "terms": ["todo", "fixme", "temp", "debug"],
+                "location": "anywhere"
+            }
+        ]
+    },
+    "overrides": [
+        {
+            "files": ["src/assets/styles/**/*.module.css"],
+            "rules": {
+                "css-modules/no-unused-class": "error",
+                "css-modules/no-undef-class": "error"
+            }
+        }
+    ]
+}

@@ -1,0 +1,129 @@
+.main {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.form {
+    position: relative;
+    display: grid;
+    grid-template-columns: 6rem fit-content(15rem) 1fr 5rem;
+    align-items: center;
+    width: 100%;
+    max-width: 40rem;
+    max-height: fit-content;
+    background-color: white;
+    padding: 1rem;
+    margin: 0;
+    flex: 1 1 0;
+    gap: 0.5rem;
+    box-shadow: 0 2px 5px rgb(0 0 0 / 0.1);
+}
+
+.form label {
+    grid-column: 1 / 2;
+    font-weight: bold;
+    margin: 0;
+    width: auto;
+}
+
+.form input {
+    grid-column: 3 / 4;
+    flex-grow: 1;
+    flex-shrink: 1;
+    width: 100%;
+    min-width: 3rem;
+    height: 2.5rem;
+    border-radius: 5px;
+    padding: 0.5rem;
+    background-color: var(--whitesmoke);
+}
+
+.form select {
+    grid-column: 2 /3;
+    width: 100%;
+    margin: 0;
+    flex-grow: 1;
+    flex-shrink: 1;
+    height: 2.5rem;
+    border-radius: 5px;
+    padding: 0.5rem;
+    font-size: 1rem;
+    background-color: var(--whitesmoke);
+}
+
+.button {
+    grid-column: 4 / 5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 5rem;
+    height: 2.5rem;
+    flex-shrink: 0;
+    border-radius: 5px;
+    margin: 0;
+    background-color: var(--greyDark);
+    color: white;
+}
+
+.button span {
+    margin-left: 1rem;
+}
+
+.offScreen {
+    display: none;
+}
+
+@media (width >= 1024768px) {
+    .button {
+        cursor: pointer;
+
+        &:hover {
+            background-color: var(--orange);
+            color: white;
+        }
+    }
+}
+
+@media (width <= 768px) {
+    .form {
+        grid-template-columns: 6rem 1fr 5rem;
+        padding: 0.5rem 1rem;
+    }
+
+    .button {
+        grid-column: 3 / 4;
+    }
+
+    .form input {
+        grid-column: 1 / 4;
+        grid-row: 2/3;
+        width: 100%;
+    }
+}
+
+@media (width <= 400px) {
+    .form {
+        grid-template-columns: 1fr 5rem;
+    }
+
+    .form select {
+        grid-column: 1/2;
+        grid-row: 2;
+    }
+
+    .button {
+        grid-column: 2 / 3;
+        grid-row: 2;
+    }
+
+    .form input {
+        grid-column: 1 / 3;
+        grid-row: 3;
+    }
+}

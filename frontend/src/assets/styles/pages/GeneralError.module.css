@@ -1,0 +1,39 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+}
+
+.container h1 {
+    color: var(--orange);
+}
+
+.container button {
+    padding: 0.7rem 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: fit-content;
+    height: 2.5rem;
+    flex-shrink: 0;
+    margin: 0;
+    border-radius: 5px;
+    background-color: var(--greyDark);
+    color: white;
+    border: none;
+}
+
+@media (width >= 1024px) {
+    .container button {
+        cursor: pointer;
+
+        &:hover {
+            background-color: var(--orange);
+            color: white;
+        }
+    }
+}

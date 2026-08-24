@@ -1,0 +1,203 @@
+.imageBox {
+    position: relative;
+    grid-column: 2 /5;
+    grid-row: 3/4;
+    align-self: start;
+}
+
+.imageRender {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    grid-template-rows: min-content 1fr;
+    margin: 1rem 0;
+    gap: 2rem;
+}
+
+.imageInput {
+    margin: 10px 0;
+}
+
+input[type='file'] {
+    display: none;
+}
+
+.imageLabel {
+    position: relative;
+    justify-content: center;
+    border-color: rgb(233 229 229);
+    font-size: 1.5rem;
+    color: var(--greyDark);
+    padding: 0.5rem;
+    margin: 0;
+}
+
+.numOfFiles {
+    text-align: center;
+    margin: 5px 0;
+    font-size: smaller;
+}
+
+.foodImage {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 5px;
+    object-fit: cover;
+    filter: grayscale(0%);
+    transition:
+        filter 0.3s ease,
+        opacity 0.3s ease;
+}
+
+.foodImage.isDeleted.isDeletedNotRecoverable {
+    filter: grayscale(100%);
+    opacity: 0.5;
+}
+
+.container {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.imageContainer {
+    aspect-ratio: 1 / 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.imageContainer.isDeleted.isDeletedRecoverable {
+    border-radius: 0.5rem;
+    border: 2px solid #34a853;
+}
+
+.imageContainer.isDeleted.isDeletedNotRecoverable {
+    border-radius: 0.5rem;
+    border: 2px solid #e0e0e0;
+}
+
+.imageClicker {
+    position: absolute;
+    background-color: black;
+    border-radius: 15px;
+    opacity: 0;
+    z-index: 2;
+    width: 40%;
+    aspect-ratio: 1/1;
+    rotate: 45deg;
+    transition: all 0.3s ease-in-out;
+}
+
+.imageCross {
+    position: absolute;
+    color: white;
+    z-index: 3;
+    width: 3.5rem;
+    aspect-ratio: 1/1;
+    font-size: 3rem;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.checkboxInput {
+    display: none;
+}
+
+.deleteIcon {
+    position: relative;
+    right: 0;
+    top: 0.5rem;
+    color: var(--greyDark);
+    padding: 0.7rem;
+    font-size: 1.2rem;
+    background: none;
+    border: none;
+    outline: none;
+}
+
+@media (width <= 1300px) {
+    .imageBox {
+        grid-column: 1 /4;
+        grid-row: 3/4;
+    }
+}
+
+@media (width <= 900px) {
+    .imageBox {
+        grid-column: 1 /9;
+        grid-row: 5/6;
+    }
+}
+
+@media (width <= 768px) {
+    .imageBox {
+        margin: 0 1rem 1rem;
+    }
+}
+
+@media (width >= 1050px) {
+    .imageLabel::before,
+    .imageLabel::after {
+        position: absolute;
+        font-size: 0.7rem;
+        text-wrap: nowrap;
+        width: 100%;
+        top: 50%;
+        left: 100%;
+        transform: translateY(-50%);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 200ms ease-in-out;
+    }
+
+    .imageContainer {
+        cursor: pointer;
+    }
+
+    .imageLabel::before {
+        content: attr(data-tooltip);
+        color: var(--greyDark);
+        background-color: white;
+        font-weight: bold;
+        border-radius: 0.3rem;
+    }
+
+    .imageLabel:hover::before {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .imageLabel:hover {
+        color: var(--orange);
+    }
+
+    .deleteIcon {
+        cursor: pointer;
+
+        &:hover {
+            color: var(--orange);
+        }
+    }
+
+    .imageInput {
+        cursor: pointer;
+    }
+
+    .imageContainer:hover .imageClicker {
+        rotate: 0deg;
+        opacity: 0.25;
+    }
+
+    .imageClicker:hover {
+        opacity: 0.25;
+    }
+}

@@ -1,0 +1,39 @@
+.modalWrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100dvw;
+    height: 100dvh;
+    background-color: rgb(124 124 124 / 0.623);
+    z-index: 1000;
+}
+
+.modal {
+    position: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+@media (width <= 768px) {
+    .modalWrapper {
+        background-color: transparent;
+    }
+
+    .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        min-width: 100%;
+        height: auto;
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        margin: 0;
+        z-index: 100;
+    }
+}

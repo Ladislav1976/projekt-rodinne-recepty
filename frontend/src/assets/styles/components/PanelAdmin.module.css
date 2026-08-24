@@ -1,0 +1,102 @@
+.panel {
+    grid-column: 1/3;
+    grid-row: 1;
+    position: relative;
+    width: 100%;
+    background-color: white;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    height: 3rem;
+    padding: 0.4rem;
+    column-gap: 1rem;
+    border-bottom: var(--border1pxSolidLightGrey);
+    z-index: 5;
+}
+
+.containerNavButton {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    column-gap: 1rem;
+    width: 100%;
+    background-color: white;
+}
+
+.panel .menuToggle {
+    left: 0;
+}
+
+.navBtn {
+    display: none;
+}
+
+@media (width >= 768px) {
+    .navBtn {
+        position: relative;
+        color: var(--greyDark);
+        font-weight: bold;
+        font-size: 0.9rem;
+        background-color: white;
+        border: none;
+        cursor: pointer;
+        margin: 0;
+        display: inline-block;
+        width: auto;
+        padding: 0.5rem 1rem;
+        outline: none;
+    }
+
+    .navBtn::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background-color: orange;
+        transition: all 0.3s ease-in-out;
+        transform: translateX(-50%);
+    }
+
+    .navBtn:hover::after {
+        width: 100%;
+    }
+
+    .navBtn:hover {
+        color: orange;
+        text-decoration: none;
+    }
+
+    .navBtn.active {
+        color: orange;
+        font-weight: bold;
+    }
+
+    .navBtn.active::after {
+        width: 100%;
+        text-decoration: none;
+    }
+
+    .panel .toggleBox {
+        display: none;
+    }
+}
+
+@media (width <= 1000px) {
+    .containerNavButton {
+        justify-content: space-around;
+    }
+
+    .navBtn {
+        padding: 0;
+    }
+}
+
+@media (width <= 768px) {
+    .panel {
+        display: none;
+    }
+}

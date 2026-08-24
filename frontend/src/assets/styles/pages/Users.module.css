@@ -1,0 +1,245 @@
+.main {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    flex-grow: 1;
+    box-sizing: border-box;
+}
+
+.usersContent {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto 1fr;
+    align-items: center;
+    flex: 1 1 0;
+    width: 100%;
+    max-width: 100rem;
+    height: 100%;
+    box-sizing: border-box;
+    border-left: var(--border1pxSolidLightGrey);
+    border-right: var(--border1pxSolidLightGrey);
+}
+
+.tableUsers {
+    border-spacing: 0;
+    min-width: 40rem;
+    width: fit-content;
+    border-collapse: separate;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.tableUsers tbody tr td {
+    border-bottom: var(--tableBorder);
+}
+
+.tableUsers tr,
+.tableUsers th,
+.tableUsers td {
+    text-align: left;
+    font-style: normal;
+    font-weight: normal;
+    color: var(--greyDark);
+    font-size: 0.9rem;
+    line-height: 1.5rem;
+    padding: 0.3rem 0.5rem;
+    width: auto;
+    vertical-align: middle;
+}
+
+.tableUsers thead th {
+    background-color: #e9ebec;
+    border: var(--tableBorder);
+    color: var(--greyDark);
+    font-weight: bold;
+}
+
+.tableUsers tr td:nth-last-of-type(4) {
+    display: table-cell;
+    vertical-align: middle;
+}
+
+.tableUsers thead tr th:nth-last-of-type(5) {
+    text-align: center;
+}
+
+.tableUsers tr td:nth-last-of-type(5),
+.tableUsers tr td:nth-last-of-type(6) {
+    text-align: center;
+}
+
+.tableUsers tr td:nth-last-of-type(6) {
+    display: table-cell;
+    vertical-align: middle;
+    text-align: center;
+    padding: 0.3rem 1rem;
+    width: 40px;
+    border-bottom: var(--tableBorder);
+    border-left: var(--tableBorder);
+}
+
+.tableUsers tr td:last-of-type {
+    border-right: var(--tableBorder);
+}
+
+.tableUsers tr td:nth-last-of-type(7) {
+    display: table-cell;
+    vertical-align: middle;
+    text-align: center;
+    width: 40px;
+    padding: 0;
+}
+
+.tableUsers tr {
+    border: 0.2rem solid whitesmoke;
+    background-color: white;
+    gap: 1rem;
+}
+
+.header {
+    font-weight: bold;
+}
+
+.usersContent,
+.form,
+.tableCard {
+    min-width: 0;
+    width: 100%;
+}
+
+.form {
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 100rem;
+    height: 100%;
+    flex-grow: 1;
+    margin: 0;
+    background: white;
+}
+
+.tableCard {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    height: auto;
+    flex-shrink: 1;
+    box-sizing: border-box;
+    padding: 2rem 1rem 1rem;
+    flex-basis: auto;
+    margin-bottom: 1rem;
+    width: 100%;
+}
+
+.tableCard h3 {
+    text-align: center;
+    color: var(--greyDark);
+    font-weight: bold;
+    margin: 1rem 0;
+    width: 100%;
+}
+
+.tableWrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    border-radius: 8px;
+}
+
+.imageButton {
+    background: none;
+    border: none;
+    padding: 0;
+    border-radius: 50%;
+    outline: none;
+    display: flex;
+    cursor: pointer;
+}
+
+.image {
+    width: 1.6rem;
+    height: 1.6rem;
+    vertical-align: middle;
+    border-radius: 1.6rem;
+}
+
+.loadingContainer {
+    position: relative;
+    top: 70px;
+    width: auto;
+    height: 100px;
+    color: white;
+    font-size: xx-large;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.loadingIcon {
+    font-size: 100px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    color: grey;
+}
+
+.emptyMessage {
+    position: absolute;
+    left: 50%;
+    top: 2rem;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    font-size: 1.1rem;
+    text-align: center;
+    width: 100%;
+    pointer-events: none;
+}
+
+@media (width <= 500px) {
+    .tableCard h3 {
+        width: 0;
+        width: auto;
+        font-size: 1rem;
+    }
+
+    .tableUsers {
+        min-width: unset;
+    }
+
+    .tableUsers tr,
+    .tableUsers th,
+    .tableUsers td {
+        font-size: 0.8rem;
+    }
+}
+
+@media (width >= 1024px) {
+    .tableUsers tbody tr:hover {
+        background-color: rgb(0 0 0 / 0.041);
+        cursor: pointer;
+    }
+}
+
+@media (width >= 1024px) {
+    tr td:nth-last-of-type(7) {
+        cursor: pointer;
+    }
+}
+
+@media (width <= 950px) {
+    .tableWrapper {
+        justify-content: flex-start;
+    }
+}

@@ -1,0 +1,29 @@
+.foodItemList {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100%;
+    flex-grow: 1;
+    width: 100%;
+    padding: 20px;
+}
+
+.foodItemListContainer {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100px, 100%), 1fr));
+    gap: 1rem;
+    width: 100%;
+}
+
+@media (width <= 768px) {
+    .foodItemList {
+        border-left: none;
+    }
+}
+
+@media (width <= 768px) {
+    .foodItemListContainer {
+        grid-template-columns: repeat(auto-fill, minmax(min(80px, 100%), 1fr));
+    }
+}

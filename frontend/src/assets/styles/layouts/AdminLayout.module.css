@@ -1,0 +1,128 @@
+.layout {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    height: 100%;
+    width: 100%;
+    flex-grow: 1;
+    background-color: var(--whitesmoke);
+}
+
+.logoContainer {
+    display: block;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--greyDark);
+    height: 100%;
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+}
+
+.logoContainer svg {
+    display: inline-block;
+    fill: white;
+}
+
+.image {
+    display: block;
+    position: relative;
+    object-position: center;
+    height: 100%;
+    flex: 2 1 0;
+    object-fit: none;
+    padding: 0.2rem 0;
+}
+
+.banner {
+    width: 100%;
+    height: 10rem;
+    background-color: var(--greyDark);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 1;
+    z-index: 10;
+}
+
+.container {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    max-width: 100rem;
+    font-size: 2rem;
+    border-top: 3px solid var(--greyDark);
+    border-bottom: 3px solid var(--greyDark);
+    font-weight: bold;
+    text-align: center;
+    background-color: var(--greyDark);
+    z-index: 11;
+}
+
+.mobileIcon {
+    display: none;
+}
+
+.container span {
+    display: inline;
+    text-align: center;
+    flex: 1;
+    width: 100%;
+    min-width: 300px;
+    font-size: 2.2rem;
+    font-weight: 400;
+    color: white;
+}
+
+@media (width <= 768px) {
+    .image {
+        display: none;
+    }
+
+    .banner {
+        height: 3rem;
+    }
+
+    .container {
+        background-color: var(--greyDark);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: normal;
+    }
+
+    .mobileIcon {
+        display: block;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .container span {
+        font-size: 1.2rem;
+        flex: none;
+        width: auto;
+        min-width: unset;
+        display: inline-block;
+        text-align: left;
+        color: white;
+    }
+
+    .logoContainer {
+        display: none;
+    }
+
+    .toggleBox {
+        position: absolute;
+        left: 0;
+    }
+}

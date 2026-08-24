@@ -1,0 +1,450 @@
+.buttonBox {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    column-gap: 1rem;
+    height: 2.8rem;
+}
+
+.foodContainer {
+    display: flex;
+    justify-content: flex-start;
+    align-items: stretch;
+    background-color: var(--whitesmoke);
+    flex-grow: 1;
+    min-height: 0;
+    overflow-y: auto;
+    width: 100%;
+    max-width: 100rem;
+}
+
+.mainContent {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: min-content min-content 1fr;
+    align-items: stretch;
+    align-content: start;
+    background-color: white;
+    width: 100%;
+    margin: 0 auto;
+    padding-right: 2rem;
+    flex: 1 1 0;
+    gap: 1rem 2rem;
+    overflow-y: auto;
+}
+
+.recipeTitleSection {
+    grid-column: 2 /9;
+    grid-row: 1/2;
+    z-index: 1;
+    margin: 2rem 0 1rem;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    background-color: white;
+    border: 0 solid;
+}
+
+.main {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding-bottom: 0;
+    width: 100%;
+    flex-grow: 1;
+    box-sizing: border-box;
+}
+
+.image {
+    width: 50px;
+    height: 50px;
+    margin: 5px;
+    border-radius: 50%;
+}
+
+.food {
+    margin: 0 0 10px 20px;
+}
+
+.foodMaso {
+    margin: 0 0 10px 40px;
+}
+
+.food:hover {
+    text-decoration: underline;
+}
+
+.checkboxInput:checked + .label {
+    font-weight: bold;
+    text-decoration: underline;
+    font-size: 12px;
+    color: var(--orange);
+}
+
+.label {
+    font-size: 12px;
+    font-weight: bold;
+    vertical-align: baseline;
+}
+
+.label:hover {
+    text-decoration: underline;
+    font-size: 12px;
+    color: var(--orange);
+    font-weight: bold;
+}
+
+#display-image {
+    width: 400px;
+    height: 225px;
+    border: 1px solid black;
+    background-position: center;
+    background-size: cover;
+}
+
+input[type='file'] {
+    display: none;
+}
+
+.imagePreview {
+    width: 300px;
+    height: 300px;
+    min-height: 100px;
+    min-width: 100px;
+    border: 2px solid #ddd;
+    margin: 15px;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    flex-flow: column wrap;
+    font-weight: bold;
+    gap: 10px;
+    color: #ccc;
+    background-position: center;
+    background-size: cover;
+}
+
+#images {
+    width: 300px;
+    height: 300px;
+    min-height: 100px;
+    min-width: 100px;
+    position: relative;
+    margin: auto;
+    display: flex;
+    justify-content: space-evenly;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+figure {
+    width: 45%;
+}
+
+img {
+    width: 100%;
+}
+
+.secondaryContent {
+    position: relative;
+    grid-column: 5 / 9;
+    grid-row: 2/4;
+    background-color: rgb(255 255 255);
+    row-gap: 2rem;
+    display: flex;
+    flex-direction: column-reverse;
+    min-width: 0;
+    width: 100%;
+    overflow: hidden;
+    padding: 0;
+    border-radius: 10px;
+    height: auto;
+    align-self: start;
+}
+
+.labelTitle {
+    font-size: 1.2rem;
+    font-weight: bolder;
+    color: var(--greyDark);
+    text-align: center;
+    padding: inherit;
+    margin: 0 0.5rem;
+}
+
+.titleInput {
+    width: 30rem;
+    height: 2.5rem;
+    background-color: var(--whitesmoke);
+    border-radius: 5px;
+    padding: 0.2rem;
+    overflow-wrap: break-word;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.title {
+    width: 100%;
+    color: var(--greyDark);
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+label {
+    margin: 10px;
+}
+
+.timesIngredient {
+    box-sizing: border-box;
+    text-align: right;
+    width: 50px;
+}
+
+.unitIngredient {
+    width: 55px;
+    padding-left: 5px;
+}
+
+.ingIngredient {
+    width: 110px;
+}
+
+.loadingIcon {
+    font-size: 100px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    color: grey;
+}
+
+.loadingContainer {
+    width: auto;
+    flex-grow: 1;
+    font-size: xx-large;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.author {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    z-index: 1;
+    font-size: 0.7rem;
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.foodButton {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.9rem;
+    font-weight: bold;
+    padding-left: 0;
+    width: auto;
+    padding: 0.5rem 1rem;
+    color: var(--greyDark);
+    background-color: white;
+    border: none;
+    outline: none;
+}
+
+.foodButton::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 3px;
+    background-color: orange;
+    transition: all 0.3s ease-in-out;
+    transform: translateX(-50%);
+}
+
+.foodButton:hover::after {
+    width: 100%;
+}
+
+.foodButton:hover {
+    text-decoration: none;
+}
+
+.foodButton.active {
+    color: orange;
+    font-weight: bold;
+}
+
+.foodButton.active::after {
+    width: 100%;
+    text-decoration: none;
+}
+
+.faXmark {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.panel {
+    position: relative;
+    top: 0;
+    display: flex;
+    flex-direction: row;
+    place-content: start flex-end;
+    background-color: white;
+    height: 3rem;
+    padding: 0.4rem;
+    border: var(--border1pxSolidLightGrey);
+    border-top: unset;
+    align-items: center;
+    width: 100%;
+    max-width: 100rem;
+}
+
+.messageBox {
+    margin-left: var(--marginLeft);
+    left: 0;
+    top: 0;
+    color: red;
+}
+
+.urlInputContainer {
+    height: 30px;
+    background-color: rgb(216 216 216);
+    padding: 0 0 0 10px;
+    border-radius: 13px;
+}
+
+@media (width >= 1024px) {
+    .foodButton:hover {
+        cursor: pointer;
+        color: var(--orange);
+    }
+
+    .label {
+        cursor: pointer;
+    }
+}
+
+@media (width >= 1300px) {
+    .mainContent {
+        border-left: var(--border1pxSolidLightGrey);
+        border-right: var(--border1pxSolidLightGrey);
+    }
+}
+
+@media (width <= 1300px) {
+    .recipeTitleSection {
+        grid-column: 1 /9;
+        grid-row: 1/2;
+    }
+
+    .secondaryContent {
+        grid-column: 4 / 9;
+        grid-row: 2/4;
+    }
+
+    .mainContent {
+        padding-left: 2rem;
+    }
+
+    .foodButton {
+        cursor: unset;
+    }
+
+    .foodButton:hover {
+        color: var(--greyDark);
+    }
+
+    .foodButton::after {
+        display: none;
+    }
+
+    .panel {
+        justify-content: space-between;
+    }
+}
+
+@media (width <= 900px) {
+    .titleInput {
+        width: 100%;
+    }
+
+    .labelTitle {
+        font-size: 1rem;
+        margin: 1rem 0;
+    }
+
+    .recipeTitleSection {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+    }
+
+    .recipeTitleSection.edit {
+        margin-top: 0;
+    }
+
+    .secondaryContent {
+        grid-column: 1 / 9;
+        grid-row: 3/4;
+    }
+
+    .title {
+        font-size: 1.2rem;
+        font-weight: bold;
+    }
+
+    .author {
+        font-size: 0.6rem;
+    }
+
+    .foodContainer {
+        width: 100dvw;
+        max-width: unset;
+    }
+
+    .mainContent {
+        grid-template-rows: min-content min-content min-content;
+        gap: 0;
+    }
+
+    .panel {
+        top: 0;
+    }
+}
+
+@media (width <= 768px) {
+    .mainContent {
+        padding: 0 1rem;
+    }
+
+    .panel,
+    .buttonBox {
+        column-gap: 0.5rem;
+    }
+
+    .foodButton {
+        font-size: 1.2rem;
+    }
+
+    .secondaryContent {
+        row-gap: 0.5rem;
+    }
+}
+
+@media (width <= 500px) {
+    .panel,
+    .buttonBox {
+        column-gap: 0;
+    }
+}

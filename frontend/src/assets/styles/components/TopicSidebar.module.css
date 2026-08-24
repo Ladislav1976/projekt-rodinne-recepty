@@ -1,0 +1,337 @@
+.sidebar {
+    grid-column: 1 / 2;
+    grid-row: 1/4;
+    color: var(--greyDark);
+    padding: 1rem;
+    padding-right: 0.5rem;
+    box-sizing: border-box;
+    font-family: sans-serif;
+    scrollbar-gutter: stable;
+    border-right: var(--border1pxSolidLightGrey);
+    background-color: white;
+    width: auto;
+    min-height: 100%;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.main_menu {
+    display: flex;
+    flex-direction: column;
+    width: auto;
+}
+
+.menu_item {
+    width: auto;
+}
+
+.search_box {
+    width: 90%;
+    padding: 0.5rem;
+}
+
+.search_box input {
+    border: 1px solid #ccc;
+}
+
+.dropdown_btn {
+    width: auto;
+    min-width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: transparent;
+    border: none;
+    color: var(--greyDark);
+    padding: 0.5rem;
+    font-size: 0.95rem;
+    text-align: left;
+    text-wrap: nowrap;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+}
+
+.dropdown_btn span {
+    flex-grow: 1;
+}
+
+.dropdown_btn b {
+    font-size: 0.7rem;
+}
+
+.dropdown_btn svg {
+    fill: var(--greyDark);
+    flex-shrink: 0;
+}
+
+.arrow_icon {
+    transition: transform 0.3s ease;
+}
+
+.arrow_icon.rotated {
+    transform: rotate(-180deg) !important;
+}
+
+.filter_menu {
+    max-height: 0;
+    opacity: 0;
+    visibility: hidden;
+    overflow: hidden;
+    padding-left: 0.75rem;
+    transition:
+        max-height 0.3s cubic-bezier(0, 0, 0.2, 1),
+        opacity 0.2s ease,
+        visibility 0.2s;
+    scrollbar-gutter: stable;
+    width: auto;
+}
+
+.filter_menu.show {
+    max-height: 1000px;
+    opacity: 1;
+    visibility: visible;
+}
+
+.sub_menu {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    padding-left: 1.5rem;
+    transition:
+        max-height 0.3s cubic-bezier(0, 0, 0.2, 1),
+        opacity 0.2s ease,
+        visibility 0.2s;
+    margin-bottom: -1px;
+    margin-top: -1px;
+}
+
+.sub_menu.show {
+    max-height: max-content;
+    opacity: 1;
+    visibility: visible;
+}
+
+.sub_menu.users.show {
+    max-height: 180px;
+    opacity: 1;
+    visibility: visible;
+    overflow-y: auto;
+}
+
+.sub_menu_item {
+    border-radius: 6px;
+}
+
+.checkbox_label {
+    width: 100%;
+    min-width: fit-content;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #a5a5b2;
+    padding: 0.7rem 0.75rem;
+    left: 20px;
+    margin: 0;
+    font-size: 0.9rem;
+    border-radius: 6px;
+    user-select: none;
+    text-wrap: nowrap;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.checkbox_label b {
+    font-size: 0.7rem;
+}
+
+.checkbox_label.hide {
+    display: none;
+}
+
+.checkbox_label.is_superuser {
+    color: var(--greyDark);
+    font-weight: 800;
+}
+
+.checkbox_input {
+    position: absolute;
+    opacity: 0;
+    height: 0;
+    width: 0;
+}
+
+.checkbox_custom {
+    position: relative;
+    height: 16px;
+    width: 16px;
+    background-color: rgb(255 255 255);
+    border: 1px solid #4a4a55;
+    border-radius: 50%;
+    flex-shrink: 0;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.checkbox_input:checked ~ .checkbox_custom {
+    background-color: var(--orange);
+    border-color: var(--orange);
+}
+
+.checkbox_custom::after {
+    content: '';
+    position: absolute;
+    display: none;
+    left: 5px;
+    top: 2px;
+    width: 4px;
+    height: 8px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.checkbox_input:checked ~ .checkbox_custom::after {
+    display: block;
+}
+
+.checkbox_input:checked ~ span,
+.checkbox_input:checked ~ b {
+    color: var(--greyDark);
+}
+
+.user_name {
+    font-size: 0.8rem;
+    text-wrap: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+}
+
+.month_name,
+.user_name,
+.activity {
+    flex-grow: 1;
+}
+
+.checkbox_input:checked ~ .month_name,
+.checkbox_input:checked ~ .user_name,
+.checkbox_input:checked ~ .activity {
+    color: var(--greyDark);
+    font-weight: 500;
+}
+
+.cancelButton {
+    display: none;
+}
+
+.filter_menu .menu_item .sub_menu li .dropdown_btn {
+    padding-left: 1rem;
+}
+
+.refBottom {
+    position: relative;
+    min-height: 2px;
+}
+
+@media (width <= 1300px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100dvh;
+        width: 100%;
+        background-color: rgb(26 25 25 / 0.911);
+        z-index: 13;
+        transform: translateX(-100%);
+        visibility: hidden;
+        transition:
+            transform var(--transDuration) linear,
+            visibility var(--transDuration);
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .main_menu {
+        width: fit-content;
+        background-color: white;
+        height: 100dvh;
+    }
+
+    .cancelButton {
+        height: 2.5rem;
+        width: 2.5rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        font-weight: lighter;
+        font-size: 1.5rem;
+        color: var(--orange);
+        background-color: white;
+        border-radius: 50%;
+    }
+
+    .sidebar.isActive {
+        transform: translateX(0);
+        visibility: visible;
+        min-width: 300px;
+    }
+
+    .dropdown_btn {
+        height: 3rem;
+        border-bottom: var(--border);
+        border-radius: 0;
+        margin-bottom: -1px;
+    }
+
+    .menu_item {
+        margin-bottom: 0;
+        border-radius: 6px;
+    }
+
+    .filter_menu {
+        margin: 0;
+    }
+
+    .sub_menu {
+        border-bottom: var(--border);
+    }
+
+    .sub_menu.show {
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+}
+
+@media (width >= 768px) {
+    .dropdown_btn:hover {
+        background-color: rgb(255 228 177);
+    }
+
+    .checkbox_label:hover .checkbox_custom {
+        border-color: var(--orange);
+    }
+
+    .checkbox_label:hover {
+        background-color: rgb(255 228 177);
+        color: var(--greyDark);
+    }
+
+    .checkbox_label,
+    .dropdown_btn {
+        cursor: pointer;
+    }
+
+    .main_menu {
+        row-gap: 0.5rem;
+    }
+}

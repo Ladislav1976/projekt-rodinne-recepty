@@ -1,0 +1,251 @@
+.main {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    flex-grow: 1;
+    box-sizing: border-box;
+}
+
+.container {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto 1fr;
+    justify-content: flex-start;
+    flex: 1 1 0;
+    width: 100%;
+    max-width: 100rem;
+    height: 100%;
+    box-sizing: border-box;
+    border-left: var(--border1pxSolidLightGrey);
+    border-right: var(--border1pxSolidLightGrey);
+}
+
+.tableWrapper {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    border-radius: 8px;
+    min-height: 24rem;
+    border-right: var(--tableBorder);
+    border-left: var(--tableBorder);
+}
+
+.tableLoginHistory {
+    border-spacing: 0;
+    height: auto;
+    width: auto;
+    max-width: 100%;
+    border-collapse: separate;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.tableLoginHistory thead tr th {
+    background-color: #e9ebec;
+    color: var(--greyDark);
+    font-weight: bold;
+}
+
+.tableLoginHistory thead tr th,
+.tableLoginHistory tbody tr td {
+    font-style: normal;
+    color: var(--greyDark);
+    font-size: 0.8rem;
+    line-height: 1.3rem;
+    padding: 0.4rem 0.6rem;
+    vertical-align: middle;
+    text-align: left;
+    cursor: default;
+}
+
+.tableLoginHistory thead tr td {
+    font-weight: normal;
+}
+
+.tableLoginHistory thead th:first-of-type {
+    text-align: center;
+}
+
+.tableLoginHistory tr td {
+    border-bottom: var(--tableBorder);
+}
+
+.tableLoginHistory tbody .statusOK {
+    background-color: white;
+}
+
+.tableLoginHistory tbody .statusFailed {
+    background-color: rgb(246 214 214);
+}
+
+.actionLogin,
+.actionLogout,
+.actionResetRequest,
+.actionPasswordChange,
+.actionRegister,
+.actionReset {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+
+    && svg {
+        margin-right: 0.5rem;
+    }
+}
+
+.actionLogin.fail,
+.actionLogout.fail,
+.actionResetRequest.fail,
+.actionPasswordChange.fail,
+.actionRegister.fail,
+.actionReset.fail {
+    && svg {
+        color: rgb(238 5 5);
+    }
+}
+
+.actionLogin.success svg {
+    color: rgb(1 168 1);
+}
+
+.actionLogout.success svg {
+    color: rgb(158 158 158);
+}
+
+.actionResetRequest.success svg {
+    color: rgb(4 67 241);
+}
+
+.actionPasswordChange.success svg {
+    color: rgb(165 42 155);
+}
+
+.actionRegister.success svg {
+    color: yellow;
+}
+
+.actionReset.success svg {
+    color: rgb(0 225 255);
+}
+
+.header {
+    font-weight: bold;
+}
+
+.container,
+.historyContent,
+.tableCard {
+    min-width: 0;
+    width: 100%;
+}
+
+.historyContent {
+    grid-column: 2;
+    grid-row: 2;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 100rem;
+    height: 100%;
+    flex-grow: 1;
+    margin: 0;
+    background-color: white;
+}
+
+.tableCard {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    height: auto;
+    box-sizing: border-box;
+    padding: 2rem;
+    flex-basis: auto;
+    margin-bottom: 1rem;
+    width: 100%;
+}
+
+.tableCard h3 {
+    text-align: center;
+    color: var(--greyDark);
+    font-weight: bold;
+    margin: 1rem 0;
+    width: auto;
+}
+
+.emptyMessage {
+    position: absolute;
+    left: 50%;
+    top: 5rem;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    font-size: 1.1rem;
+    text-align: center;
+    width: 100%;
+    pointer-events: none;
+}
+
+@media (width <= 1415px) {
+    .tableCard {
+        min-width: unset;
+        table-layout: auto;
+    }
+
+    .tableWrapper {
+        justify-content: flex-start;
+    }
+}
+
+@media (width >= 1024px) {
+    .tableLoginHistory tbody tr:hover {
+        background-color: rgb(0 0 0 / 0.041);
+    }
+}
+
+@media (width <= 768px) {
+    .historyContent {
+        grid-column: 1;
+    }
+
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .tableLoginHistory {
+        min-width: unset;
+        table-layout: auto;
+    }
+
+    .tableCard {
+        padding: 1rem;
+    }
+
+    .tableCard h3 {
+        font-size: 1rem;
+    }
+
+    .tableLoginHistory td,
+    .tableLoginHistory th {
+        font-size: 0.8rem;
+    }
+
+    .toggleBox {
+        position: absolute;
+        left: 0;
+        top: 0;
+        padding: 0.5rem;
+    }
+}

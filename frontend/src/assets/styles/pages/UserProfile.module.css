@@ -1,0 +1,126 @@
+.main {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: stretch;
+    width: 100%;
+    height: 100%;
+    flex-grow: 1;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+.layerMain {
+    width: 100%;
+    max-width: 100rem;
+    min-height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    position: relative;
+    flex: 1 1 0;
+    border-left: var(--border1pxSolidLightGrey);
+    border-right: var(--border1pxSolidLightGrey);
+}
+
+.userProfile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    box-sizing: border-box;
+    border-radius: 2rem;
+    min-height: 100%;
+    width: 100%;
+    flex: 1;
+    column-gap: 2rem;
+}
+
+.userProfileContent {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    padding: 1rem;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    row-gap: 2rem;
+}
+
+.navBox {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-end;
+    width: 100%;
+    height: fit-content;
+}
+
+.navBox button {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: none;
+    padding: 0.5rem 1rem;
+    border: none;
+    outline: none;
+}
+
+.personalBtn.isActive,
+.changePasswordBtn.isActive {
+    background-color: white;
+    border-top: var(--border1pxSolidLightGrey);
+    border-left: var(--border1pxSolidLightGrey);
+    border-right: var(--border1pxSolidLightGrey);
+}
+
+.personalBtn.nonActive,
+.changePasswordBtn.nonActive {
+    border-bottom: var(--border1pxSolidLightGrey);
+}
+
+.title {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    margin: 2rem;
+    min-width: 12rem;
+    height: fit-content;
+    text-align: left;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--lightgrey-color);
+
+    && p {
+        width: 100%;
+    }
+}
+
+.title::before {
+    position: absolute;
+    content: '';
+    top: 0;
+    left: -2rem;
+    width: 10px;
+    height: 100%;
+    background-color: var(--lightgrey-color);
+}
+
+@media (width >= 1024px) {
+    .navBox button {
+        cursor: pointer;
+    }
+}
+
+@media (width <= 768px) {
+    .title {
+        display: none;
+    }
+}

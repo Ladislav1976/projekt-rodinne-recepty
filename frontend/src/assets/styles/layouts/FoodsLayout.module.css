@@ -1,0 +1,98 @@
+.layout {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-height: 100%;
+    height: auto;
+    width: 100%;
+    flex-grow: 1;
+    background-color: var(--whitesmoke);
+}
+
+.receptyLogo {
+    display: block;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--greyDark);
+    height: 100%;
+    aspect-ratio: 1/1;
+    padding: 1rem;
+    border-radius: 50%;
+}
+
+.imageContainer {
+    flex-grow: 1;
+}
+
+.image {
+    display: inline;
+    object-position: left;
+    flex: 2 1 0;
+    height: 100%;
+    object-fit: none;
+    padding: 0.2rem 0;
+}
+
+.banner {
+    display: none;
+}
+
+@media (width <= 768px) {
+    .image {
+        display: none;
+    }
+
+    .banner {
+        width: 100%;
+        height: 3rem;
+        background-color: var(--greyDark);
+        position: relative;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+        flex-shrink: 1;
+        z-index: 10;
+    }
+
+    .container {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        flex-direction: row;
+        align-items: center;
+        height: 100%;
+        width: 100%;
+        max-width: 100rem;
+        font-size: 2rem;
+        border-top: 3px solid var(--greyDark);
+        border-bottom: 3px solid var(--greyDark);
+        font-weight: normal;
+        text-align: center;
+        background-color: var(--greyDark);
+        z-index: 11;
+    }
+
+    .container span {
+        display: inline;
+        text-align: center;
+        flex: 1;
+        width: 100%;
+        min-width: 300px;
+        font-size: 1.2rem;
+        font-weight: 400;
+        color: white;
+    }
+
+    .receptyLogo {
+        display: none;
+    }
+}
+
+@media (width <= 768px) {
+    .receptyLogo {
+        cursor: pointer;
+    }
+}

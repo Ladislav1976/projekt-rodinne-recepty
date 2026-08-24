@@ -1,0 +1,45 @@
+.searchMain {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+.searchBoxMobile {
+    position: relative;
+    top: 3rem;
+    left: 0;
+    width: 80%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 3rem;
+}
+
+.searchInputMobile {
+    background-color: whitesmoke;
+    border-radius: 3rem;
+    height: 100%;
+    width: 100%;
+    font-size: 1.2rem;
+    padding-left: 10px;
+    outline: none;
+}
+
+.searchButtonMobile {
+    position: absolute;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: whitesmoke;
+    border-top-right-radius: 1.5rem;
+    border-bottom-right-radius: 1.5rem;
+    width: 3rem;
+    height: calc(100% - 2px);
+    color: rgb(95 93 93);
+    font-size: 1rem;
+    margin-right: 1px;
+}

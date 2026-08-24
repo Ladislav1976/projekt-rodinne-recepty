@@ -1,0 +1,7 @@
+.loadingIcon {
+    font-size: 3rem;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

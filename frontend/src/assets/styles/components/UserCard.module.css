@@ -1,0 +1,173 @@
+.userCardContent {
+    position: relative;
+    display: flex;
+    padding: 0.5rem;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    background-color: white;
+    border-radius: 2.5rem;
+    height: auto;
+    min-height: 31rem;
+    width: auto;
+}
+
+.profileImage {
+    width: 100%;
+    max-width: 17rem;
+    aspect-ratio: 1 / 1;
+    border-radius: 2rem;
+    object-fit: cover;
+    filter: grayscale(0%);
+    transition:
+        filter 0.3s ease,
+        opacity 0.3s ease;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    flex: 1;
+    height: 100%;
+    width: 100%;
+}
+
+.name {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--greyDark);
+    padding: 1rem;
+}
+
+.email:link,
+.email:visited {
+    text-align: start;
+    text-decoration: none;
+    display: inline-block;
+    color: var(--lightgrey-color);
+}
+
+.email:hover,
+.email:active {
+    color: var(--orange);
+}
+
+.socialMediaContainer {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    column-gap: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.linksWrapper {
+    grid-column: 2;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.link {
+    font-size: 1rem;
+    width: 1rem;
+}
+
+.link:link,
+.link:visited {
+    text-align: start;
+    text-decoration: none;
+    display: inline-block;
+    color: var(--greyDark);
+}
+
+.link:hover,
+.link:active {
+    color: var(--orange);
+}
+
+.midContainer {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    width: 10rem;
+    height: auto;
+}
+
+.role {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    row-gap: 0.5rem;
+    font-weight: bold;
+    flex: 1;
+    width: 100%;
+
+    && svg {
+        width: 1rem;
+        height: 1rem;
+    }
+}
+
+.role span {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.receptyCount {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    row-gap: 0.5rem;
+    flex: 1;
+    width: 100%;
+    font-weight: bold;
+
+    && img {
+        width: 1rem;
+        aspect-ratio: 1/1;
+        border-radius: 50%;
+    }
+}
+
+.receptyCount span {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    border-left: 1px solid var(--greyDark);
+}
+
+.socialMediaContainer .button {
+    grid-column: 3;
+    justify-self: end;
+    display: flex;
+    justify-content: center;
+    margin-left: auto;
+    margin-right: 1rem;
+    align-items: center;
+    text-align: center;
+    width: 5rem;
+    height: 1.8rem;
+    font-size: 0.8rem;
+    border-radius: 0.9rem;
+    padding: 0.3rem;
+    background-color: var(--greyDark);
+    color: white;
+}
+
+@media (width >= 1024px) {
+    .socialMediaContainer svg {
+        cursor: pointer;
+    }
+}

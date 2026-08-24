@@ -1,0 +1,18 @@
+{
+    "version": "0.2",
+    "language": "en,sk",
+    "import": ["@cspell/dict-sk-sk/cspell-ext.json"],
+    "words": [
+        "Filka",
+        "axios",
+        "flowbite",
+        "tanstack",
+        "csrftoken",
+        "faXmark",
+        "csrfmiddlewaretoken",
+        "datatooltip",
+        "Swipeable",
+        "redocx"
+    ],
+    "ignorePaths": ["node_modules/**", "build/**", "dist/**", "package-lock.json"]
+}

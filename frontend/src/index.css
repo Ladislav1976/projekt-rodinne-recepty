@@ -1,0 +1,158 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:root {
+    --main-font:
+        'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', geneva,
+        verdana, sans-serif;
+    --lightgrey-color: rgb(184 186 187);
+    --main-line-height: 1.6;
+    --font-lobster: lobster, sans-serif;
+    --greyDark: #444;
+    --orange: orange;
+    --border1pxSolidLightGrey: 1px solid #dcdfe6;
+    --border: 1px solid #b8babb;
+    --tableBorder: 0.2rem solid #e9ebec;
+    --whitesmoke: whitesmoke;
+    --grey: rgb(209 209 209);
+    --lightGreen: #0f0;
+    --marginLeft: 15px;
+    --transDuration: 0.3s;
+}
+
+html,
+body,
+#root {
+    margin: 0;
+    padding: 0;
+    font-family: var(--main-font);
+    font-size: 1rem;
+    color: var(--greyDark);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    max-width: 100%;
+    height: auto;
+    min-height: 100dvh;
+    width: 100%;
+    scrollbar-gutter: stable;
+}
+
+code {
+    font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+.persistCheck label {
+    margin: 0;
+}
+
+[type='checkbox'] {
+    height: 20px;
+    width: 20px;
+    margin: 0 5px 2px 2px;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 5px;
+    border: 2px solid #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+input[type='text'],
+input[type='number'],
+input[type='url'],
+input[type='email'],
+input[type='password'],
+textarea,
+select {
+    border: 1px solid #d1d5db;
+    padding: 0.5rem;
+    transition: box-shadow 0.2s;
+    outline: none;
+}
+
+input[type='text']:focus,
+input[type='number']:focus,
+input[type='url']:focus,
+input[type='email']:focus,
+input[type='password']:focus,
+textarea:focus,
+select:focus {
+    border: 1px solid #374151;
+    box-shadow: 0 0 0 1px #374151;
+}
+
+input,
+button,
+textarea,
+select {
+    font-family: inherit;
+    color: inherit;
+}
+
+.pageLayout {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 100dvh;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 12;
+    border-bottom: none;
+    box-sizing: border-box;
+}
+
+main {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    flex: 1;
+}
+
+@font-face {
+    font-family: Lobster;
+    src: url('../src/assets/fonts/LobsterTwo-Regular.ttf');
+}
+
+@media (width >= 768px) {
+    body {
+        height: auto;
+        min-height: 100%;
+    }
+
+    html {
+        height: -webkit-fill-available;
+    }
+}
+
+@media (width <= 600px) {
+    body {
+        height: auto;
+        min-height: 100%;
+    }
+
+    html {
+        height: -webkit-fill-available;
+    }
+}
